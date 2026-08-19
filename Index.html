@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Message</title>
+    
+    <!-- Load the canvas-confetti library -->
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    
+    <style>
+        /* Reset and Base Styles */
+        body {
+            margin: 0;
+            padding: 0;
+            background-color: #0a0a0f; 
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            text-align: center;
+            overflow: hidden; 
+        }
+
+        /* Container setup */
+        .container {
+            padding: 20px;
+            z-index: 10; /* Ensures text is above confetti */
+        }
+
+        /* First part of the message */
+        .message-main {
+            font-size: clamp(2.5rem, 8vw, 5rem);
+            font-weight: 300;
+            color: #ffffff;
+            margin-bottom: 15px;
+            opacity: 0;
+            transform: scale(0.8);
+            animation: popIn 1s cubic-bezier(0.25, 1, 0.5, 1) forwards;
+        }
+
+        /* Second part of the message */
+        .message-sub {
+            font-size: clamp(1.2rem, 4vw, 2rem);
+            font-weight: 300;
+            color: #8c8c8c;
+            opacity: 0;
+            transform: translateY(20px);
+            animation: slideUpFade 1.5s cubic-bezier(0.25, 1, 0.5, 1) 0.5s forwards;
+        }
+
+        /* Animations */
+        @keyframes popIn {
+            0% { opacity: 0; transform: scale(0.8); }
+            100% { opacity: 1; transform: scale(1); }
+        }
+
+        @keyframes slideUpFade {
+            0% { opacity: 0; transform: translateY(20px); }
+            100% { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <div class="message-main">I am Sorry,</div>
+        <div class="message-sub">and there will be no more disturbance.</div>
+    </div>
+
+    <script>
+        // Trigger confetti when the page loads
+        window.onload = function() {
+            // A realistic confetti explosion
+            var count = 200;
+            var defaults = {
+                origin: { y: 0.7 } // Starts slightly lower on the screen
+            };
+
+            function fire(particleRatio, opts) {
+                confetti(Object.assign({}, defaults, opts, {
+                    particleCount: Math.floor(count * particleRatio)
+                }));
+            }
+
+            // Fire multiple bursts for a better effect
+            fire(0.25, { spread: 26, startVelocity: 55 });
+            fire(0.2, { spread: 60 });
+            fire(0.35, { spread: 100, decay: 0.91, scalar: 0.8 });
+            fire(0.1, { spread: 120, startVelocity: 25, decay: 0.92, scalar: 1.2 });
+            fire(0.1, { spread: 120, startVelocity: 45 });
+        };
+    </script>
+
+</body>
+</html>
